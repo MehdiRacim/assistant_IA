@@ -3,7 +3,7 @@ audience: equipe
 maturity: brouillon
 maturity_note: "À revalider quand : noms de tables et de colonnes confirmés en synchro S2-06 avec le schéma (Alex) et la matrice d'accès (Kevin)"
 owner: Mehdi
-ia: "Inventaire et classification proposés par Claude (Claude Code) à la demande de Mehdi, à partir du schéma du pipeline, du data stamp et du cahier des charges v1 ; colonnes ajoutées et niveaux de classification à relire et valider par Mehdi"
+
 ---
 
 # Inventaire et classification des données

@@ -3,7 +3,7 @@ audience: equipe
 maturity: brouillon
 maturity_note: "À revalider quand : sujet validé par l'enseignant (S1-01) et fiche recopiée dans le modèle fourni en séance"
 owner: Mehdi
-ia: "Fiche rédigée par Claude (Claude Code) à la demande de Mehdi, à partir de sujets.md, plan-projet-6.md, du cahier des charges v1, du schéma du pipeline et du data stamp ; contexte, choix et options écartées à relire et valider par Mehdi"
+
 ---
 
 # Fiche projet : assistant IA de service client de Nérola Énergie

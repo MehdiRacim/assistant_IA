@@ -3,7 +3,7 @@ audience: equipe
 maturity: brouillon
 maturity_note: "À revalider quand : base légale de chaque traitement fixée dans le registre (S3-02), choix du LLM tranché (ADR-01) et durée de conservation du SaaS de ticketing confirmée par contrat"
 owner: Mehdi
-ia: "Règle de purge proposée par Claude (Claude Code) à la demande de Mehdi, à partir de l'inventaire, du cahier des charges v1 et des repères publics de la CNIL ; durées et références à vérifier et valider par Mehdi"
+
 ---
 
 # Règle de purge
