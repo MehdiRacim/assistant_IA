@@ -1,0 +1,9 @@
+[project]
+name = "assistant-service-client"
+version = "0.1.0"
+description = "Assistant IA de service client de Nérola Énergie (projet pédagogique, données fictives)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -40,7 +40,7 @@ Le sujet n'exige aucun code : le dossier se construit sur papier. Les livrables 
 | Id | Livrable | Fichier | Owner | Prio | Dépend de | Statut |
 | --- | --- | --- | --- | --- | --- | --- |
 | S2-01 | Inventaire et classification, table par table et colonne par colonne | `docs/livrables/02-inventaire.md` | Mehdi | P0 | S1-03 | relecture |
-| S2-02 | Rôles de gouvernance (propriétaire des données, DPO, RSSI, responsable ML) | `docs/livrables/03-roles.md` | Alex | P0 | S1-02 | à faire |
+| S2-02 | Rôles de gouvernance (propriétaire des données, DPO, RSSI, responsable ML) | `docs/livrables/03-roles.md` | Alex | P0 | S1-02 | relecture |
 | S2-03 | Matrice d'accès | `docs/livrables/04-matrice-acces.md` | Kevin | P0 | S1-04, S2-01 | à faire |
 | S2-04 | Règle de revue des droits (qui vérifie, à quelle fréquence) | `docs/livrables/04-matrice-acces.md` | Kevin | P0 | S2-03 | à faire |
 | S2-05 | Règle de purge (bronze 30 j, silver, jeu d'entraînement, gold) | `docs/livrables/05-purge.md` | Mehdi | P0 | S2-01 | relecture |
