@@ -1,0 +1,93 @@
+flowchart LR
+    clients(["Clients"])
+
+    subgraph SRC["Sources"]
+        direction TB
+        subgraph SAAS["SaaS de ticketing (éditeur tiers)"]
+            widget["Widget de chat<br/>site web, application"]
+            mails["E-mails du support"]
+        end
+        crm["CRM clients<br/>contrat, adresse, IBAN partiel"]
+        kb["Base de connaissances<br/>FAQ, CGV"]
+    end
+
+    mask{{"Masquage à l'ingestion<br/>Presidio + regex, HMAC"}}
+
+    subgraph CLOUD["Entrepôt : cloud UE"]
+        direction LR
+        subgraph BRONZE["Bronze : brut, 30 j"]
+            direction TB
+            b_chat[("bronze_chat_messages")]
+            b_mail[("bronze_support_emails")]
+            b_crm[("bronze_crm_clients")]
+            b_kb[("bronze_kb_documents")]
+        end
+        subgraph SILVER["Silver : nettoyé, masqué, pseudonymisé"]
+            direction TB
+            s_conv[("silver_conversations")]
+            s_cli[("silver_clients_pseudo")]
+            s_kb[("silver_kb_chunks")]
+            s_log[("silver_data_access_log")]
+        end
+        subgraph GOLD["Gold : prêt pour les métiers"]
+            direction TB
+            g_rag[("gold_rag_index")]
+            g_qual[("gold_support_quality")]
+            g_train[("gold_training_set")]
+            g_mkt[("gold_marketing_export")]
+        end
+    end
+
+    subgraph EXPO["Exposition"]
+        direction TB
+        bot["Chatbot<br/>API d'orchestration"]
+        dash["Tableau de bord support"]
+        ft["Fine-tuning"]
+        export["Export marketing"]
+    end
+
+    llm["LLM : fournisseur selon l'ADR-01<br/>API UE sans rétention ou auto-hébergé"]
+
+    subgraph USERS["Métiers"]
+        direction TB
+        sc(["Service client"])
+        ml(["Équipe data / ML"])
+        mkt(["Marketing"])
+        dpo(["DPO, RSSI"])
+    end
+
+    clients --> widget
+    widget --> mask
+    mails --> mask
+    mask --> b_chat
+    mask --> b_mail
+    crm --> b_crm
+    kb --> b_kb
+
+    b_chat --> s_conv
+    b_mail --> s_conv
+    b_crm --> s_cli
+    s_cli -. "rattachement pseudonymisé" .-> s_conv
+    b_kb --> s_kb
+
+    s_kb --> g_rag
+    s_conv --> g_qual
+    s_conv -- "opt-out respecté" --> g_train
+    s_conv --> g_mkt
+
+    mask -- "message masqué" --> bot
+    g_rag -- "passages FAQ, CGV" --> bot
+    bot -- "prompt masqué" --> llm
+    llm -- "texte généré" --> bot
+    bot -- "réponse filtrée" --> widget
+    bot -- "transfert" --> sc
+
+    g_qual --> dash --> sc
+    g_train --> ft --> ml
+    g_mkt --> export --> mkt
+    s_log --> dpo
+
+    classDef horsv1 stroke-dasharray: 5 5,color:#888
+    classDef cle stroke-width:3px
+    class crm,b_crm,s_cli,g_train,g_mkt,ft,export horsv1
+    class mask cle
