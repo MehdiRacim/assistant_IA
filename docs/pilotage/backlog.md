@@ -29,7 +29,7 @@ Le sujet n'exige aucun code : le dossier se construit sur papier. Les livrables 
 | Id | Livrable | Fichier | Owner | Prio | Dépend de | Statut |
 | --- | --- | --- | --- | --- | --- | --- |
 | S1-01 | Valider le sujet et le contexte avec l'enseignant (nom, secteur, 4 sorties gold) | — | Tous | P0 | — | à faire |
-| S1-02 | Fiche projet (contexte, métiers, outils) | `docs/livrables/00-fiche-projet.md` | Mehdi | P0 | S1-01 | à faire |
+| S1-02 | Fiche projet (contexte, métiers, outils) | `docs/livrables/00-fiche-projet.md` | Mehdi | P0 | S1-01 | relecture |
 | S1-03 | Schéma du pipeline (Mermaid, bronze → silver → gold) | `docs/livrables/01-schema-pipeline.md` + `.mmd` | Alex | P0 | S1-01 | relecture |
 | S1-04 | Liste des comptes et rôles techniques | brouillon pour `docs/livrables/04-matrice-acces.md` | Kevin | P1 | S1-03 | à faire |
 | S1-05 | Demander la ressource sur la sécurité des pipelines d'IA | — | Kevin | P1 | — | à faire |
@@ -39,11 +39,11 @@ Le sujet n'exige aucun code : le dossier se construit sur papier. Les livrables 
 
 | Id | Livrable | Fichier | Owner | Prio | Dépend de | Statut |
 | --- | --- | --- | --- | --- | --- | --- |
-| S2-01 | Inventaire et classification, table par table et colonne par colonne | `docs/livrables/02-inventaire.md` | Mehdi | P0 | S1-03 | à faire |
+| S2-01 | Inventaire et classification, table par table et colonne par colonne | `docs/livrables/02-inventaire.md` | Mehdi | P0 | S1-03 | relecture |
 | S2-02 | Rôles de gouvernance (propriétaire des données, DPO, RSSI, responsable ML) | `docs/livrables/03-roles.md` | Alex | P0 | S1-02 | à faire |
 | S2-03 | Matrice d'accès | `docs/livrables/04-matrice-acces.md` | Kevin | P0 | S1-04, S2-01 | à faire |
 | S2-04 | Règle de revue des droits (qui vérifie, à quelle fréquence) | `docs/livrables/04-matrice-acces.md` | Kevin | P0 | S2-03 | à faire |
-| S2-05 | Règle de purge (bronze 30 j, silver, jeu d'entraînement, gold) | `docs/livrables/05-purge.md` | Mehdi | P0 | S2-01 | à faire |
+| S2-05 | Règle de purge (bronze 30 j, silver, jeu d'entraînement, gold) | `docs/livrables/05-purge.md` | Mehdi | P0 | S2-01 | relecture |
 | S2-06 | Synchro de 10 min : mêmes noms de tables et de colonnes dans le schéma, l'inventaire et la matrice | — | Tous | P1 | S2-01, S2-03 | à faire |
 
 ## Séance 3 : lundi 7 décembre
