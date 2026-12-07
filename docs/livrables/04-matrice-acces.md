@@ -3,6 +3,13 @@ audience: equipe
 maturity: brouillon
 owner: Kevin
 ia: "Matrice et règle de revue améliorées avec l'aide de Claude."
+donnees_personnelles: "Non dans ce document : il décrit les accès à des tables qui en contiennent (niveaux C2 et C3, santé possible dans le texte libre) sans en reproduire aucune"
+cadre_legal:
+  - "RGPD art. 5.1.c : minimisation (moindre privilège)"
+  - "RGPD art. 6 et 25 : pas de traitement sans base légale, protection des données par défaut (refus par défaut)"
+  - "RGPD art. 28 et 38-39 : sous-traitant sous contrat, DPO qui conseille et contrôle sans décider (séparation des tâches)"
+  - "RGPD art. 24, 25 et 32 : mesures appropriées aux risques (proportionnalité)"
+  - "RGPD art. 12.3, 15 et 17 : droits d'accès et d'effacement, traités en un mois (accès temporaire du DPO)"
 ---
 
 # Matrice d'accès et revue des droits
@@ -11,12 +18,12 @@ Qui lit, écrit ou supprime quoi dans le pipeline, et comment on vérifie que ce
 
 ## 1. Principes
 
-Les quatre règles de la grille du cours (séance 2) :
+Les quatre règles de la grille du cours (séance 2), et leur traduction dans le RGPD (séance 3) :
 
-- **Moindre privilège** : chaque compte reçoit le droit minimal que sa tâche exige (une vue plutôt que la table, la lecture plutôt que l'écriture).
-- **Séparation des tâches** : le propriétaire décide d'un accès, l'équipe data l'applique, le RSSI le vérifie (03-roles.md) ; celui qui administre la base ne lit pas son contenu ; celui qui contrôle le journal ne peut pas le modifier ; personne ne valide ses propres droits.
-- **Refus par défaut** : un compte naît sans droit ; on ouvre table par table. `PUBLIC` n'a aucun droit (section 5.2).
-- **Proportionnalité** : l'accès suit le niveau de classification de l'inventaire. Un humain ne lit les tables **C3** que par une vue filtrée ou un accès temporaire (seule exception : `gold_training_set` pour ML, après décision de l'ADR-02). Les tables C0 et C1 se lisent directement, par les seuls rôles qui en ont l'usage.
+- **Moindre privilège** (minimisation, art. 5.1.c) : chaque compte reçoit le droit minimal que sa tâche exige (une vue plutôt que la table, la lecture plutôt que l'écriture).
+- **Séparation des tâches** (art. 28 et 38-39) : le propriétaire décide d'un accès, l'équipe data l'applique, le RSSI le vérifie (03-roles.md) ; celui qui administre la base ne lit pas son contenu ; celui qui contrôle le journal ne peut pas le modifier ; personne ne valide ses propres droits.
+- **Refus par défaut** (art. 6 et 25) : un compte naît sans droit ; on ouvre table par table. `PUBLIC` n'a aucun droit (section 5.2).
+- **Proportionnalité** (art. 24, 25 et 32) : l'accès suit le niveau de classification de l'inventaire. Un humain ne lit les tables **C3** que par une vue filtrée ou un accès temporaire (seule exception : `gold_training_set` pour ML, après décision de l'ADR-02). Les tables C0 et C1 se lisent directement, par les seuls rôles qui en ont l'usage.
 
 Règles d'application :
 
