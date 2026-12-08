@@ -51,7 +51,7 @@ Le sujet n'exige aucun code : le dossier se construit sur papier. Les livrables 
 | Id | Livrable | Fichier | Owner | Prio | Dépend de | Statut |
 | --- | --- | --- | --- | --- | --- | --- |
 | S3-01 | Note de choix d'hébergement : LLM US par API, LLM UE (SecNumCloud ou non), auto-hébergé ; tableau comparatif et options écartées | `docs/livrables/07-hebergement.md` | Alex | P0 | S1-03 | à faire |
-| S3-02 | Extrait du registre des traitements : « répondre au client » et « améliorer le modèle » (base légale, durée, destinataires) | `docs/livrables/06-registre.md` | Mehdi | P0 | S2-01, S2-05 | à faire |
+| S3-02 | Extrait du registre des traitements : « répondre au client » et « améliorer le modèle » (base légale, durée, destinataires) | `docs/livrables/06-registre.md` | Mehdi | P0 | S2-01, S2-05 | relecture |
 | S3-03 | Premières menaces (scénarios IA) | brouillon pour `docs/livrables/08-risques.md` | Kevin | P1 | S1-05 | en cours |
 | S3-04 | Requêtes SQL types pour l'incident (qui, quoi, quand, d'où, en UTC) | `sql/enquete/requetes_incident.sql` | Kevin | P1 | S2-03 | relecture |
 
@@ -60,7 +60,7 @@ Le sujet n'exige aucun code : le dossier se construit sur papier. Les livrables 
 | Id | Livrable | Fichier | Owner | Prio | Dépend de | Statut |
 | --- | --- | --- | --- | --- | --- | --- |
 | S4-01 | Analyse de risques allégée : injection de prompt, mémorisation, fuite via le RAG, accès d'un prestataire, export marketing | `docs/livrables/08-risques.md` | Kevin | P0 | S3-03 | à faire |
-| S4-02 | Exigences dérivées des risques : masquage, rétention, opt-out, clause de non-réutilisation chez le fournisseur | `docs/livrables/09-exigences.md` | Mehdi | P0 | S4-01 | à faire |
+| S4-02 | Exigences dérivées des risques : masquage, rétention, opt-out, clause de non-réutilisation chez le fournisseur | `docs/livrables/09-exigences.md` | Mehdi | P0 | S4-01 | relecture |
 | S4-03 | ADR-01 : où tourne le LLM | `docs/livrables/10-adr-01.md` | Alex | P0 | S3-01 | à faire |
 | S4-04 | ADR-02 : masquage avant l'entraînement, ou pas d'entraînement sur les conversations | `docs/livrables/11-adr-02.md` | Alex | P0 | S3-02, S4-01 | à faire |
 | S4-05 | Mettre à jour les cahiers des charges v1 (choix du LLM, durées de rétention) | `docs/specs/cahier-des-charges-v1.md` | Alex | P2 | S4-03, S2-05 | à faire |

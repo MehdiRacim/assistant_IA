@@ -17,7 +17,7 @@ Noms de tables et niveaux : voir l'[inventaire](02-inventaire.md).
 - **Bronze** : 30 jours après l'ingestion, sans exception. C'est un tampon technique pour rejouer un traitement, pas une archive.
 - **Silver** : 6 mois après la conversation pour les conversations ; 1 an pour le journal d'accès.
 - **Gold** : les agrégats anonymes durent 2 à 3 ans ; le jeu d'entraînement, 12 mois au plus, et chaque exemple sort dès que le client s'y oppose.
-- **Partout** : une demande d'effacement ou d'opposition est traitée dans le mois, et la suppression atteint les sauvegardes en 35 jours au plus.
+- **Partout** : une demande d'effacement ou un retrait du consentement est traité dans le mois, et la suppression atteint les sauvegardes en 35 jours au plus.
 
 ## 2. Durées par table
 
@@ -33,7 +33,7 @@ Noms de tables et niveaux : voir l'[inventaire](02-inventaire.md).
 | `silver_data_access_log` | C2 | **1 an** | `timestamp` | Enquêter sur un incident découvert tardivement ; dans la fourchette de 6 mois à 1 an recommandée par la CNIL pour la journalisation | Suppression ; une ligne liée à un incident ouvert est gelée jusqu'à sa clôture |
 | `gold_rag_index` | C0 | **Version en vigueur** | Nouvelle version du document | Une réponse ne doit pas citer une CGV périmée | Réindexation |
 | `gold_support_quality` | C1 | **3 ans** | `semaine` | Comparer les années ; agrégats avec seuil de 5, sans donnée personnelle | Suppression |
-| `gold_training_set` | C3 | **12 mois au plus** | `date_extraction` | Un jeu est construit pour un entraînement, puis renouvelé ; ne pas accumuler les conversations | Suppression ; retrait immédiat d'un exemple sur opposition |
+| `gold_training_set` | C3 | **12 mois au plus** | `date_extraction` | Un jeu est construit pour un entraînement, puis renouvelé ; ne pas accumuler les conversations | Suppression ; retrait d'un exemple dès le retrait du consentement |
 | `gold_marketing_export` | C1 | **2 ans** | `mois` | Comparer une année sur l'autre ; agrégats avec seuil de 10 | Suppression |
 
 ## 3. Hors de l'entrepôt
@@ -51,7 +51,7 @@ Noms de tables et niveaux : voir l'[inventaire](02-inventaire.md).
 | Demande | Effet dans le pipeline | Délai |
 | --- | --- | --- |
 | Effacement (art. 17) | Suppression des lignes du client dans `silver_conversations`, `gold_training_set` et `silver_clients_pseudo`, retrouvées par `client_pseudo` ; demande transmise à l'éditeur du ticketing | 1 mois (art. 12.3) |
-| Opposition à la réutilisation (art. 21) | `consentement_entrainement` passe à `non` ; l'exemple sort de `gold_training_set` | 1 mois |
+| Retrait du consentement à la réutilisation (art. 7.3) | `consentement_entrainement` passe à `non` ; l'exemple sort de `gold_training_set` | 1 mois |
 | Accès (art. 15) | Extraction des conversations du client depuis silver et le ticketing | 1 mois |
 
 Un client non connecté n'a pas de `client_pseudo` : ses conversations ne sont pas retrouvables, mais elles disparaissent à 6 mois comme les autres.

@@ -210,7 +210,7 @@ Règle de seuil : une cellule de moins de 5 conversations n'est pas publiée (re
 | `consentement_entrainement` | TEXT | Valeur au moment de l'extraction | indirecte | non | non | C2 |
 | `date_extraction` | TIMESTAMPTZ | Date d'entrée dans le jeu | non | non | non | C1 |
 
-Les conversations avec `donnee_sensible_detectee = 'oui'` n'entrent jamais dans ce jeu. Le choix entre `oui` seul et « tout sauf `non` » relève du registre (S3-02) et de l'ADR-02.
+Les conversations avec `donnee_sensible_detectee = 'oui'` n'entrent jamais dans ce jeu. Seules les conversations à `consentement_entrainement = 'oui'` y entrent : `non_recueilli` est exclu, car la base légale retenue est le consentement ([06-registre](06-registre.md), T2).
 
 #### `gold_marketing_export` : export agrégé pour le marketing, après la v1 · C1
 
