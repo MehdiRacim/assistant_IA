@@ -69,7 +69,7 @@ Le sujet n'exige aucun code : le dossier se construit sur papier. Les livrables 
 
 | Id | Livrable | Fichier | Owner | Prio | Dépend de | Statut |
 | --- | --- | --- | --- | --- | --- | --- |
-| S5-01 | Requêtes SQL d'enquête sur les journaux d'accès (lead) | `sql/*.sql`, `docs/livrables/12-incident.md` | Kevin | P0 | S3-04 | à faire |
+| S5-01 | Requêtes SQL d'enquête sur les journaux d'accès (lead) | `sql/enquete/requetes_incident.sql`, `docs/livrables/12-incident.md` | Kevin | P0 | S3-04 | en cours |
 | S5-02 | Chronologie et périmètre technique de l'incident | `docs/livrables/12-incident.md` | Alex | P0 | S5-01 | à faire |
 | S5-03 | Qualification RGPD : violation ou non, notification CNIL sous 72 h, information des personnes | `docs/livrables/12-incident.md` | Mehdi | P0 | S5-01, S2-01 | à faire |
 | S5-04 | Note pour la direction (actions de la première heure) | `docs/livrables/12-incident.md` | Mehdi (plume), tous | P0 | S5-02, S5-03 | à faire |
