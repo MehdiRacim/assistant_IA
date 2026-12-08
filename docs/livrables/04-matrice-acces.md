@@ -18,20 +18,24 @@ Qui lit, écrit ou supprime quoi dans le pipeline, et comment on vérifie que ce
 
 ## 1. Principes
 
+> **En bref** : Chaque accès suit les quatre règles du cours : donner le minimum, séparer celui qui décide de celui qui applique et de celui qui contrôle, tout fermer au départ, protéger selon la sensibilité de la donnée.
+
 Les quatre règles de la grille du cours (séance 2), et leur traduction dans le RGPD (séance 3) :
 
 - **Moindre privilège** (minimisation, art. 5.1.c) : chaque compte reçoit le droit minimal que sa tâche exige (une vue plutôt que la table, la lecture plutôt que l'écriture).
 - **Séparation des tâches** (art. 28 et 38-39) : le propriétaire décide d'un accès, l'équipe data l'applique, le RSSI le vérifie (03-roles.md) ; celui qui administre la base ne lit pas son contenu ; celui qui contrôle le journal ne peut pas le modifier ; personne ne valide ses propres droits.
 - **Refus par défaut** (art. 6 et 25) : un compte naît sans droit ; on ouvre table par table. `PUBLIC` n'a aucun droit (section 5.2).
-- **Proportionnalité** (art. 24, 25 et 32) : l'accès suit le niveau de classification de l'inventaire. Un humain ne lit les tables **C3** que par une vue filtrée ou un accès temporaire (seule exception : `gold_training_set` pour ML, après décision de l'ADR-02). Les tables C0 et C1 se lisent directement, par les seuls rôles qui en ont l'usage.
+- **Proportionnalité** (art. 24, 25 et 32) : l'accès suit le niveau de classification de l'inventaire. Une personne ne lit les tables **C3** que par une vue filtrée ou un accès temporaire (seule exception : `gold_training_set` pour ML, après décision de l'ADR-02). Les tables C0 et C1 se lisent directement, par les seuls rôles qui en ont l'usage.
 
 Règles d'application :
 
-- Les comptes humains sont nominatifs (un compte par personne). Chaque compte de service a une seule fonction, aucune connexion interactive et un propriétaire humain (section 3).
+- Chaque personne a son propre compte, à son nom. Chaque compte de service a une seule fonction, aucune connexion interactive et un responsable désigné (section 3).
 - Tout accès à des données personnelles est enregistré dans `silver_data_access_log`. PostgreSQL ne trace pas les lectures par défaut : la capture passe par une extension d'audit (par exemple pgAudit) ou par les journaux de la plateforme managée, à fixer dans C-07 ; `svc_audit` reporte ces traces dans le journal.
 - Les fonctions sensibles (purge, journal) ne sont exécutées que par leur compte de service.
 
 ## 2. Codes utilisés
+
+> **En bref** : Les lettres utilisées dans les tableaux : lire, écrire, insérer, supprimer, exécuter, lire par une vue, accès temporaire ou aucun accès.
 
 | Code | Signification | Équivalent PostgreSQL |
 | --- | --- | --- |
@@ -46,7 +50,9 @@ Règles d'application :
 
 ## 3. Rôles et comptes
 
-### Comptes humains
+### Personnes
+
+> **En bref** : Les dix rôles tenus par des personnes, de l'interne au prestataire, avec leur mission.
 
 | Code | Rôle | Mission | Métier (fiche projet, § 6) |
 | --- | --- | --- | --- |
@@ -63,7 +69,9 @@ Règles d'application :
 
 ### Comptes de service
 
-| Compte | Fonction | Propriétaire humain |
+> **En bref** : Les sept comptes utilisés par des programmes : une fonction chacun, aucune connexion par une personne, un responsable désigné.
+
+| Compte | Fonction | Responsable |
 | --- | --- | --- |
 | `svc_ingest` | Masquage et pseudonymisation à l'ingestion, chargement du bronze | Équipe data |
 | `svc_etl` | Transformations bronze → silver → gold | Équipe data |
@@ -75,9 +83,11 @@ Règles d'application :
 
 ## 4. Matrices d'accès aux tables
 
-### 4.1 Comptes humains × tables
+### 4.1 Personnes × tables
 
-Aucun humain n'écrit (W) ni ne supprime (D) de données : seuls les comptes de service le font (4.2). Les lignes *(hors v1)* fixent les droits à appliquer à la création de la table.
+> **En bref** : Ce que chaque rôle peut lire, table par table. Les tables les plus sensibles (C3) ne se lisent que par une vue ou un accès temporaire ; personne n'écrit ni ne supprime.
+
+Aucune personne n'écrit (W) ni ne supprime (D) de données : seuls les comptes de service le font (4.2). Les lignes *(hors v1)* fixent les droits à appliquer à la création de la table.
 
 | Table | Niv. | SVC | ANA | ML | DE | DBA | MKT | DPO | RSSI | DIR | PRE |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -98,6 +108,8 @@ Aucun humain n'écrit (W) ni ne supprime (D) de données : seuls les comptes de 
 
 ### Vues
 
+> **En bref** : Les vues limitent ce que voit chaque rôle : seulement les lignes et les colonnes utiles à sa mission, sans `client_pseudo`.
+
 À créer dans `sql/02_roles.sql` (C-06). Noms indicatifs.
 
 | Vue | Source | Lignes | Colonnes | Rôles |
@@ -112,6 +124,8 @@ Aucun humain n'écrit (W) ni ne supprime (D) de données : seuls les comptes de 
 `v_controle_purge` permet au DPO de lancer le contrôle mensuel de la purge (05-purge.md, § 5) sans lire le bronze, où il n'a qu'un accès temporaire.
 
 ### Justification des choix
+
+> **En bref** : Pourquoi chaque rôle a ces droits et pas plus : sa mission décide de ce qu'il voit.
 
 - **Conseiller (SVC)** : il ne voit que les conversations qui lui sont transférées, sans `client_pseudo`, qui ne sert à aucune réponse. Il lit la FAQ et les CGV pour répondre, et la synthèse hebdomadaire du support.
 - **Analyste (ANA)** : il lit toutes les conversations masquées, sans `client_pseudo`, pour contrôler la qualité des réponses, et le détail des agrégats par canal et par motif.
@@ -128,6 +142,8 @@ Aucun humain n'écrit (W) ni ne supprime (D) de données : seuls les comptes de 
 - **`bronze_crm_clients` et `silver_clients_pseudo`** (hors v1) : les plus sensibles (identité directe, ou moyen de réidentifier) ; fermées à tous sauf accès temporaire.
 
 ### 4.2 Comptes de service × tables
+
+> **En bref** : Seuls les comptes de service écrivent et suppriment. Chacun ne touche que les tables de sa fonction.
 
 | Table | `svc_ingest` | `svc_etl` | `svc_chatbot` | `svc_dashboard` | `svc_purge` | `svc_audit` | `svc_ft` |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -155,6 +171,8 @@ Points clés :
 
 ### 5.1 Exécution (X) des fonctions
 
+> **En bref** : Les fonctions sensibles (purge, journal, agrégats, accès d'urgence) ne sont exécutées que par un seul compte chacune.
+
 Le masquage et la pseudonymisation s'exécutent dans le service d'ingestion (Presidio, expressions régulières, HMAC), pas dans la base : ils ne demandent aucun droit X. Noms de fonctions indicatifs ; fichiers prévus au backlog, pas encore écrits.
 
 | Fonction | Rôle | Fichier | Seul compte autorisé (X) |
@@ -167,15 +185,17 @@ Le masquage et la pseudonymisation s'exécutent dans le service d'ingestion (Pre
 Règles :
 
 - Le DE écrit et teste les fonctions hors production. En production, seul le compte indiqué les exécute.
-- Aucun humain ne lance la purge à la main.
-- Aucun humain n'écrit dans le journal : seul `svc_audit` y insère des lignes, par `fn_log_access`. Aucun compte ne peut modifier une ligne existante.
+- Personne ne lance la purge à la main.
+- Personne n'écrit directement dans le journal : seul `svc_audit` y insère des lignes, par `fn_log_access`. Aucun compte ne peut modifier une ligne existante.
 - Chaque appel de `fn_break_glass` écrit une ligne dans le journal et déclenche une alerte au RSSI (la base ne l'envoie pas d'elle-même : supervision du journal, à fixer avec C-07) ; le RSSI le revoit sous 24 h.
 
 ### 5.2 Connexion, schéma et structure
 
+> **En bref** : Qui peut se connecter à la base, qui possède les tables et qui peut en changer la structure. `PUBLIC` n'a aucun droit.
+
 | Droit | Qui | Règle |
 | --- | --- | --- |
-| `CONNECT` sur la base | Comptes humains (sauf PRE) et comptes de service | Les comptes de service ne servent à aucune connexion interactive |
+| `CONNECT` sur la base | Comptes des personnes (sauf PRE) et comptes de service | Les comptes de service ne servent à aucune connexion interactive |
 | `USAGE` sur le schéma | Mêmes comptes | Les couches se distinguent par le préfixe (`bronze_`, `silver_`, `gold_`) ; l'accès se décide table par table et vue par vue (sections 4 et 5.1) |
 | Propriété des tables, vues et fonctions | Un rôle propriétaire sans connexion (nom indicatif : `pipeline_owner`) | Le propriétaire d'un objet a tous les droits sur lui, quels que soient les `GRANT` : aucun compte nominatif n'est propriétaire. Le DBA n'est pas superutilisateur |
 | `CREATE`, `ALTER`, `DROP` | DBA seul, en endossant le rôle propriétaire le temps d'une migration relue par une autre personne que son auteur | Chaque usage du rôle propriétaire est journalisé et revu par le RSSI ; toute modification de structure de `silver_data_access_log` est validée par le RSSI |
@@ -184,6 +204,8 @@ Règles :
 ## 6. Règle de revue des droits
 
 ### Qui vérifie
+
+> **En bref** : Le RSSI pilote la revue, le propriétaire de la table confirme, l'équipe data corrige, le DPO contrôle le RSSI. Personne ne valide ses propres droits.
 
 Répartition conforme à la séparation des tâches de 03-roles.md : le propriétaire décide, l'équipe data applique, le RSSI vérifie.
 
@@ -197,6 +219,8 @@ Répartition conforme à la séparation des tâches de 03-roles.md : le proprié
 Personne ne valide ses propres droits : ceux du RSSI sont revus par le DPO, ceux du DPO par le RSSI.
 
 ### À quelle fréquence
+
+> **En bref** : Plus un droit est risqué, plus on le revoit souvent : de 3 mois pour les rôles métiers à 24 h pour un départ.
 
 Le guide CNIL (2024, fiche 5 « Gérer les habilitations ») demande une revue au moins annuelle. Le cours rappelle que les droits s'ajoutent quand la tâche change sans être retirés (dérive des droits) : la fréquence augmente donc avec le risque, du trimestre pour les rôles métiers au mois pour les privilèges, et à 24 h pour les départs.
 
@@ -212,6 +236,8 @@ Le guide CNIL (2024, fiche 5 « Gérer les habilitations ») demande une revue a
 
 ### Comment
 
+> **En bref** : Six étapes : extraire les droits réels, les comparer à la matrice, faire confirmer, corriger, consigner, signaler au DPO.
+
 1. **Extraire** les droits réels (RSSI).
    - Tables et vues :
      `SELECT a.grantee::regrole AS role, c.relname AS objet, a.privilege_type FROM pg_class c CROSS JOIN LATERAL aclexplode(c.relacl) a WHERE c.relkind IN ('r','v') AND c.relname ~ '^(bronze|silver|gold)_|^v_' ORDER BY 1, 2, 3;`
@@ -226,12 +252,14 @@ Le guide CNIL (2024, fiche 5 « Gérer les habilitations ») demande une revue a
 
 ## 7. Options écartées
 
+> **En bref** : Les solutions plus simples que nous avons refusées, et pourquoi.
+
 - **Un seul rôle « data » pour toute l'équipe** : un data engineer n'a pas besoin du texte des clients, et un seul compte compromis donnerait accès à tout.
 - **Accès complet de la direction « par confiance »** : l'autorité hiérarchique n'est pas un besoin d'accès ; des synthèses suffisent pour décider.
 - **Lecture complète pour le DBA** : un administrateur qui lit le contenu cumule les pouvoirs ; l'élévation temporaire et tracée la remplace.
 - **Accès direct des conseillers à `silver_conversations`** : ils verraient toutes les conversations ; la vue les limite aux conversations transférées.
 - **Accès permanent du DPO et du RSSI aux données des clients** : leur rôle est de contrôler ; l'accès temporaire motivé suffit et laisse une trace.
 - **Accès du prestataire à l'entrepôt** : inutile pour sa mission.
-- **Purge ou écriture dans le journal par un humain** : une purge manuelle ou une ligne forgée casserait la traçabilité.
+- **Purge ou écriture dans le journal par une personne** : une purge manuelle ou une ligne forgée casserait la traçabilité.
 - **Rotation annuelle de la clé HMAC** : elle changerait tous les pseudonymes et casserait les rattachements.
 - **Revue annuelle seule** (minimum du guide CNIL de 2024, fiche 5 « Gérer les habilitations ») : trop lente pour les départs et les privilèges ; d'où une revue trimestrielle, mensuelle ou immédiate selon le risque.
