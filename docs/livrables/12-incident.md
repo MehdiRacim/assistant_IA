@@ -3,7 +3,7 @@ audience: equipe
 maturity: brouillon
 maturity_note: "À revalider quand : journaux de l'incident reçus (11 décembre), requêtes testées sur ces journaux, et noms des titulaires des fonctions fixés par Nérola"
 owner: Kevin
-ia: "Procédure d'urgence rédigée avec l'aide de Claude (Claude Code) à partir du cours (séance 1, TP), de 03-roles, 04-matrice-acces, 05-purge, 07-hebergement, 08-risques et 09-exigences ; à relire et valider par Kevin"
+ia: "Procédure d'urgence améliorée avec Claude à partir du cours (séance 1, TP), de 03-roles, 04-matrice-acces, 05-purge, 07-hebergement, 08-risques et 09-exigences ; à relire et valider par Kevin"
 cadre_legal:
   - "RGPD art. 33 : notifier la CNIL au plus tard 72 h après avoir pris connaissance d'une violation, sauf risque improbable pour les personnes ; documenter toute violation, même non notifiée"
   - "RGPD art. 34 : informer les personnes concernées quand le risque est élevé"
@@ -57,7 +57,7 @@ Il suit l'ordre du cours (séance 1) : on **détecte**, on **répond**, puis on 
 | 5 | Si c'est un compte de service : remplacer son secret | Équipe data | Secret Manager ([07-hebergement](07-hebergement.md)) ; secrets changés « aussitôt après un incident » (04-matrice-acces § 6) |
 | 6 | Prévenir le DPO si une donnée personnelle a pu être touchée | RSSI | — |
 
-### 3.2 Les heures suivantes : enquêter (lead SQL : Kevin)
+### 3.2 Les heures suivantes 
 
 > **En bref** : on reconstitue qui a fait quoi, quand, d'où, depuis quand, et quelles données sont touchées.
 
