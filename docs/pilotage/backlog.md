@@ -52,8 +52,8 @@ Le sujet n'exige aucun code : le dossier se construit sur papier. Les livrables 
 | --- | --- | --- | --- | --- | --- | --- |
 | S3-01 | Note de choix d'hébergement : LLM US par API, LLM UE (SecNumCloud ou non), auto-hébergé ; tableau comparatif et options écartées | `docs/livrables/07-hebergement.md` | Alex | P0 | S1-03 | à faire |
 | S3-02 | Extrait du registre des traitements : « répondre au client » et « améliorer le modèle » (base légale, durée, destinataires) | `docs/livrables/06-registre.md` | Mehdi | P0 | S2-01, S2-05 | à faire |
-| S3-03 | Premières menaces (scénarios IA) | brouillon pour `docs/livrables/08-risques.md` | Kevin | P1 | S1-05 | à faire |
-| S3-04 | Requêtes SQL types pour l'incident (qui, quoi, quand, d'où, en UTC) | `sql/*.sql` | Kevin | P1 | S2-03 | à faire |
+| S3-03 | Premières menaces (scénarios IA) | brouillon pour `docs/livrables/08-risques.md` | Kevin | P1 | S1-05 | en cours |
+| S3-04 | Requêtes SQL types pour l'incident (qui, quoi, quand, d'où, en UTC) | `sql/enquete/requetes_incident.sql` | Kevin | P1 | S2-03 | relecture |
 
 ## Séance 4 : mardi 8 décembre
 
