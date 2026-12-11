@@ -253,15 +253,31 @@
   <div class="kicker">Rôles de gouvernance</div>
   <h2>Un propriétaire par table, des contrôleurs indépendants</h2>
   <div class="body">
-    <table>
-      <tr><th>Rôle</th><th>Tenu par</th><th>Décide</th></tr>
-      <tr><td><b>Responsable de traitement</b></td><td>Direction générale</td><td>Finalités, bases légales, sous-traitants, notification CNIL</td></tr>
-      <tr><td><b>Propriétaire des données</b></td><td>Un directeur métier par table</td><td>Qui accède, combien de temps on garde</td></tr>
-      <tr><td><b>Équipe data</b></td><td>Dépositaire</td><td>Choix techniques ; applique, ne décide d'aucun accès</td></tr>
-      <tr><td><b>DPO</b></td><td>Délégué à la protection des données</td><td>Rend un avis ; propriétaire d'aucune table</td></tr>
-      <tr><td><b>RSSI</b></td><td>Sécurité des SI</td><td>Mesures de sécurité, revue des droits, incident</td></tr>
-      <tr><td><b>Responsable ML</b></td><td>Équipe data / ML</td><td>Propose le modèle ; ses choix passent par les ADR</td></tr>
-    </table>
+    <div style="display:grid; grid-template-columns:1fr 44px 1fr 44px 1fr; align-items:stretch">
+      <div class="card accent">
+        <span class="tag o">1 · Décide</span>
+        <h3 style="margin:12px 0 4px">Direction</h3>
+        <p>Pourquoi on traite, sur quelle base légale, avec quels sous-traitants</p>
+        <h3 style="margin:14px 0 4px">Propriétaire de la table</h3>
+        <p>Qui accède, combien de temps on garde</p>
+      </div>
+      <div class="arrow" style="width:auto;font-size:30px">→</div>
+      <div class="card">
+        <span class="tag n">2 · Applique</span>
+        <h3 style="margin:12px 0 4px">Équipe data</h3>
+        <p>Exécute les décisions, ne décide d'aucun accès</p>
+        <h3 style="margin:14px 0 4px">Responsable ML</h3>
+        <p>Propose le modèle ; ses choix passent par les ADR</p>
+      </div>
+      <div class="arrow" style="width:auto;font-size:30px">→</div>
+      <div class="card green">
+        <span class="tag g">3 · Contrôle</span>
+        <h3 style="margin:12px 0 4px">DPO</h3>
+        <p>Rend un avis ; propriétaire d'aucune table</p>
+        <h3 style="margin:14px 0 4px">RSSI</h3>
+        <p>Sécurité, revue des droits, incident</p>
+      </div>
+    </div>
     <div class="keymsg">Entraîner sur les conversations est une <b>nouvelle finalité</b> : c'est une décision de la direction, pas du responsable ML.</div>
   </div>
   <div class="footer"><span class="who a"><i>A</i>Alex</span><span>6</span></div>
