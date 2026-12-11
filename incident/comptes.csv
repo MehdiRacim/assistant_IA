@@ -1,0 +1,15 @@
+compte,type,usage
+svc_1,personne,Conseiller du service client
+svc_2,personne,Conseiller du service client
+ana_1,personne,Analyste qualité
+ml_1,personne,Ingénieur ML
+de_1,personne,Data engineer
+de_2,personne,Data engineer
+dpo_1,personne,Délégué à la protection des données
+rssi_1,personne,Responsable de la sécurité
+dir_1,personne,Direction du service client
+svc_ingest,service,Masquage et chargement du bronze
+svc_etl,service,"Transformations bronze, silver, gold (batch de nuit)"
+svc_chatbot,service,API de l'assistant : recherche dans l'index RAG
+svc_dashboard,service,Tableau de bord : lecture des agrégats
+svc_purge,service,Suppressions prévues par la règle de purge
