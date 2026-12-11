@@ -16,7 +16,6 @@ cadre_legal:
 Brouillon de l'analyse de risques (S3-03), à compléter en S4-01. Il recense les menaces propres à un assistant IA sur le pipeline de Nérola Énergie, avec le vocabulaire de la séance 1. Il ne calcule pas encore de niveau de risque.
 
 
-
 ## 1. Vocabulaire utilisé (séance 1)
 
 | Terme | Sens |
@@ -34,7 +33,7 @@ Les niveaux donnés ici sont une **première estimation**, justifiée par la cla
 
 | # | Scénario | Critère DICP | Impact | Vraisemblance (v1) | Dans la v1 |
 | --- | --- | --- | --- | --- | --- |
-| M1 | Donnée personnelle confiée au LLM malgré le masquage | C | Élevé | Possible | Oui |
+| M1 | Donnée personnelle qui passe malgré le masquage | C | Élevé | Possible | Oui |
 | M2 | Injection de prompt | C, I | Modéré | Probable | Oui |
 | M3 | Réponse inventée (hallucination) | I | Modéré | Possible | Oui |
 | M4 | Fuite d'un client vers un autre par le RAG | C | Élevé | Rare | Oui (index) |
@@ -45,14 +44,14 @@ Les niveaux donnés ici sont une **première estimation**, justifiée par la cla
 
 ## 3. Scénarios
 
-### M1. Donnée personnelle confiée au LLM malgré le masquage
+### M1. Donnée personnelle qui passe malgré le masquage
 
 - **Menace** : le client lui-même, qui écrit spontanément un IBAN, une adresse ou une information de santé (00-fiche-projet, § 7).
-- **Bien support** : le module de masquage (Presidio, expressions régulières) et le fournisseur du LLM.
-- **Vulnérabilité** : un masquage automatique n'est jamais parfait : faute de frappe dans un IBAN, maladie citée sans mot-clé (02-inventaire, options écartées). Le fournisseur peut conserver les prompts.
-- **Événement redouté** : une donnée de santé ou bancaire part chez le fournisseur du LLM et y est conservée (confidentialité).
-- **Impact** : élevé (C3, art. 9 possible). Comme pour Samsung en 2023 (séance 4), ce qui est confié à un assistant en ligne part chez un tiers et devient difficile à effacer.
-- **Mesures déjà prévues** : masquage avant tout stockage et tout appel au LLM (cahier des charges) ; clause de non-rétention et de non-réutilisation (ADR-01) ; tests « 0 donnée personnelle en clair » sur le CSV et des cas pièges (C-14).
+- **Bien support** : le module de masquage (Presidio, expressions régulières), les tables bronze et silver qui stockent le texte, et le LLM auto-hébergé (ADR-01).
+- **Vulnérabilité** : un masquage automatique n'est jamais parfait : faute de frappe dans un IBAN, maladie citée sans mot-clé (02-inventaire, options écartées). La donnée non masquée est alors stockée et lisible par les rôles qui accèdent aux conversations.
+- **Événement redouté** : une donnée de santé ou bancaire est conservée en clair dans l'entrepôt et lue par une personne qui n'avait pas à la voir (confidentialité).
+- **Impact** : élevé (C3, art. 9 possible). Avec un LLM par API, elle partirait en plus chez un tiers et deviendrait difficile à effacer, comme pour Samsung en 2023 (séance 4) : c'est ce qui a motivé l'auto-hébergement (ADR-01).
+- **Mesures déjà prévues** : masquage avant tout stockage et tout appel au LLM (cahier des charges) ; LLM auto-hébergé, sans accès à Internet : aucun prompt chez un tiers (ADR-01) ; texte C3 lu seulement par une vue ou un accès temporaire (04-matrice-acces) ; tests « 0 donnée personnelle en clair » sur le CSV et des cas pièges (C-14).
 
 ### M2. Injection de prompt
 

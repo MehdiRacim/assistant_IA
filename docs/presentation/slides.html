@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Oral projet 6 : Nérola Énergie</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --ink: #14212b;
+    --muted: #5b6b77;
+    --line: #d9e1e7;
+    --bg: #ffffff;
+    --soft: #f3f6f8;
+    --navy: #0f2a3d;
+    --accent: #e8a317;
+    --accent-soft: #fdf3dc;
+    --green: #1f8a5b;
+    --green-soft: #e3f3ea;
+    --red: #c0392b;
+    --red-soft: #fbe5e2;
+    --orange: #d9822b;
+    --orange-soft: #fcecd9;
+    --a: #2f6fb0;
+    --b: #8a4fb3;
+    --c: #1f8a5b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden;
+    padding: 56px 72px 64px; page-break-after: always; break-after: page;
+    display: flex; flex-direction: column; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .kicker { font-size: 15px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+  h1 { font-size: 40px; line-height: 1.15; font-weight: 700; color: var(--navy); }
+  h2 { font-size: 34px; line-height: 1.2; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .lead { font-size: 20px; line-height: 1.45; color: var(--muted); margin-bottom: 26px; max-width: 1060px; }
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  p, li { font-size: 19px; line-height: 1.45; }
+  ul { list-style: none; }
+  ul.dots li { padding-left: 22px; position: relative; margin-bottom: 10px; }
+  ul.dots li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 8px; height: 8px;
+    border-radius: 50%; background: var(--accent); }
+  b, strong { color: var(--navy); }
+  code { font-family: "SF Mono", Menlo, monospace; font-size: .88em; background: var(--soft);
+    padding: 1px 6px; border-radius: 4px; color: var(--navy); }
+
+  .footer { position: absolute; left: 72px; right: 72px; bottom: 22px; display: flex;
+    justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
+  .who { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+  .who i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
+  .who.a i { background: var(--a); } .who.b i { background: var(--b); } .who.c i { background: var(--c); }
+  .topbar { position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--navy); }
+  .topbar::after { content: ""; position: absolute; left: 0; top: 0; height: 6px; width: var(--p, 10%); background: var(--accent); }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .card { background: var(--soft); border-radius: 14px; padding: 22px 24px; }
+  .card h3 { font-size: 21px; color: var(--navy); margin-bottom: 8px; }
+  .card p, .card li { font-size: 17px; line-height: 1.42; color: var(--ink); }
+  .card.accent { background: var(--accent-soft); }
+  .card.green { background: var(--green-soft); }
+  .card.red { background: var(--red-soft); }
+  .card.line { background: #fff; border: 1.5px solid var(--line); }
+  .num { font-size: 46px; font-weight: 700; color: var(--navy); line-height: 1; }
+  .numlbl { font-size: 16px; color: var(--muted); margin-top: 6px; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+    letter-spacing: .03em; }
+  .tag.g { background: var(--green-soft); color: var(--green); }
+  .tag.r { background: var(--red-soft); color: var(--red); }
+  .tag.o { background: var(--orange-soft); color: var(--orange); }
+  .tag.n { background: #e6ecf1; color: var(--navy); }
+  .keymsg { margin-top: 22px; border-left: 5px solid var(--accent); padding: 10px 18px; background: var(--accent-soft);
+    font-size: 19px; line-height: 1.4; border-radius: 0 10px 10px 0; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 10px 12px; font-size: 16.5px; line-height: 1.35; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 13.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+  td.c, th.c { text-align: center; }
+  tr.hl td { background: var(--green-soft); font-weight: 600; }
+
+  /* Title slide */
+  .title { background: var(--navy); color: #fff; padding: 80px 88px; }
+  .title h1 { color: #fff; font-size: 54px; max-width: 980px; }
+  .title .sub { font-size: 24px; color: #c9d6df; margin-top: 18px; max-width: 900px; line-height: 1.4; }
+  .title .meta { margin-top: auto; display: flex; gap: 22px; }
+  .title .person { background: rgba(255,255,255,.08); border-radius: 12px; padding: 16px 20px; min-width: 300px; }
+  .title .person b { color: #fff; font-size: 21px; display: block; }
+  .title .person span { color: #c9d6df; font-size: 16px; }
+  .title .bar { width: 90px; height: 6px; background: var(--accent); margin-bottom: 28px; border-radius: 3px; }
+  .title .fine { color: #9fb3c1; font-size: 15px; margin-top: 22px; }
+
+  /* Flow diagram */
+  .flow { display: flex; align-items: stretch; gap: 0; }
+  .node { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px;
+    font-size: 16px; line-height: 1.3; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+  .node b { display: block; font-size: 17px; }
+  .node small { color: var(--muted); font-size: 14px; }
+  .node.key { border: 3px solid var(--accent); background: var(--accent-soft); }
+  .node.dash { border-style: dashed; color: var(--muted); }
+  .arrow { width: 34px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 24px; }
+  .layer { border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .layer h4 { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); text-align: center; }
+
+  .scale { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .lvl { border-radius: 14px; padding: 18px 20px; }
+  .lvl .code { font-size: 34px; font-weight: 800; }
+  .lvl .nm { font-size: 19px; font-weight: 700; margin: 2px 0 8px; }
+  .lvl p { font-size: 15.5px; line-height: 1.38; }
+  .lvl .count { margin-top: 10px; font-size: 15px; font-weight: 700; }
+
+  .bars { display: flex; flex-direction: column; gap: 11px; }
+  .bar-row { display: grid; grid-template-columns: 300px 1fr 120px; align-items: center; gap: 14px; }
+  .bar-row .lbl { font-size: 16.5px; }
+  .bar-row .track { height: 20px; background: var(--soft); border-radius: 10px; position: relative; overflow: hidden; }
+  .bar-row .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 10px; }
+  .bar-row .val { font-size: 16.5px; font-weight: 700; color: var(--navy); }
+
+  .heat { display: grid; grid-template-columns: 120px repeat(3, 1fr); grid-template-rows: repeat(3, 1fr) 34px; gap: 6px; height: 330px; }
+  .heat .cell { border-radius: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-content: center; justify-content: center; padding: 6px; }
+  .heat .ax { font-size: 14px; color: var(--muted); display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-weight: 600; }
+  .heat .axb { font-size: 14px; color: var(--muted); display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .pill { background: #fff; border-radius: 8px; padding: 4px 9px; font-size: 14px; font-weight: 700; color: var(--navy); box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+
+  .vm { border: 2px solid var(--line); border-radius: 14px; padding: 14px; background: #fff; }
+  .vm h4 { font-size: 15px; color: var(--navy); margin-bottom: 10px; }
+  .ctr { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ctr span { background: var(--soft); border-radius: 8px; padding: 7px 10px; font-size: 14.5px; font-family: "SF Mono", Menlo, monospace; color: var(--navy); }
+  .ctr span.k { background: var(--accent-soft); }
+  .node.cp { padding: 6px 10px; } .node.cp b { font-size: 15.5px; } .node.cp small { font-size: 13px; }
+  /* centre verticalement le contenu entre le titre et le pied de page */
+  .slide:not(.title) > h2 + :not(.lead), .slide:not(.title) > .lead + * { margin-top: auto !important; }
+  .slide:not(.title) > :nth-last-child(2) { margin-bottom: auto; }
+</style>
+</head>
+<body>
+
+<!-- 1. Titre -->
+<section class="slide title">
+  <div class="bar"></div>
+  <div class="kicker" style="color:#9fb3c1">Projet 6 · Souveraineté et sécurité de la donnée · M2 Data Engineer</div>
+  <h1>Assistant IA de service client de Nérola Énergie</h1>
+  <p class="sub">La politique de sécurité et de protection des données d'un pipeline d'IA : ce qu'on confie au modèle, ce qu'il retient, où il est hébergé.</p>
+  <div class="meta">
+    <div class="person"><b>Alex</b><span>A · Architecture et hébergement</span></div>
+    <div class="person"><b>Mehdi</b><span>B · Données et conformité</span></div>
+    <div class="person"><b>Kevin</b><span>C · Accès, risques et incident</span></div>
+  </div>
+  <p class="fine">11 décembre 2026 · Organisation et données entièrement fictives</p>
+</section>
+
+<!-- 2. Contexte -->
+<section class="slide" style="--p:12%">
+  <div class="topbar"></div>
+  <div class="kicker">Le contexte</div>
+  <h2>Un assistant qui répond aux clients sans confier leurs données au modèle</h2>
+  <p class="lead">Nérola Énergie, fournisseur d'électricité fictif, veut répondre aux questions courantes sur le site et l'application, et passer la main à un conseiller quand il le faut.</p>
+  <div class="grid4" style="margin-bottom:26px">
+    <div class="card"><div class="num">400 k</div><div class="numlbl">clients particuliers</div></div>
+    <div class="card"><div class="num">120</div><div class="numlbl">conseillers au service client</div></div>
+    <div class="card"><div class="num">3 000</div><div class="numlbl">conversations par jour visées</div></div>
+    <div class="card"><div class="num">10</div><div class="numlbl">motifs : facture, paiement, déménagement…</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card green"><h3>Dans la v1</h3>
+      <ul class="dots"><li>Réponse par RAG sur la FAQ et les CGV</li><li>Masquage des données à l'ingestion</li><li>Transfert vers un conseiller (règles R1 à R4)</li><li>Tableau de bord qualité du support</li></ul></div>
+    <div class="card line"><h3>Après la v1, analysé dans le dossier</h3>
+      <ul class="dots"><li>Fine-tuning sur les conversations</li><li>Rattachement au CRM</li><li>Export d'analyse pour le marketing</li><li>Actions sur le compte client</li></ul></div>
+  </div>
+  <div class="footer"><span class="who b"><i>B</i>Mehdi</span><span>2</span></div>
+</section>
+
+<!-- 3. Enjeux -->
+<section class="slide" style="--p:18%">
+  <div class="topbar"></div>
+  <div class="kicker">Les enjeux du sujet</div>
+  <h2>Quatre questions guident chaque pièce du dossier</h2>
+  <div class="body">
+    <div class="grid2" style="gap:22px">
+      <div class="card"><h3>1. Ce qu'on confie au modèle</h3><p>Les clients écrivent spontanément un IBAN, une adresse, « je suis sous assistance respiratoire ». Santé = catégorie particulière (art. 9).</p></div>
+      <div class="card"><h3>2. Ce que le modèle retient</h3><p>Un modèle entraîné peut restituer des fragments mot pour mot (mémorisation). Un fournisseur peut conserver les prompts.</p></div>
+      <div class="card"><h3>3. Où il est hébergé</h3><p>Cloud Act, transferts hors UE, réutilisation des données par le fournisseur pour ses propres modèles.</p></div>
+      <div class="card accent"><h3>4. Sur quelle base légale</h3><p>Répondre au client relève du contrat. <b>Réutiliser</b> sa conversation pour entraîner un modèle est un autre traitement : c'est le cœur du sujet.</p></div>
+    </div>
+  </div>
+  <div class="footer"><span class="who b"><i>B</i>Mehdi</span><span>3</span></div>
+</section>
+
+<!-- 4. Pipeline -->
+<section class="slide" style="--p:24%">
+  <div class="topbar"></div>
+  <div class="kicker">Le pipeline</div>
+  <h2>Le masquage est la seule porte d'entrée</h2>
+  <p class="lead">12 tables en bronze, silver et gold, quatre sorties. Aucun texte n'atteint l'entrepôt ni le LLM avant d'être masqué.</p>
+  <div class="body" style="justify-content:flex-start">
+    <div class="flow" style="height:320px">
+      <div class="node" style="width:118px"><b>Client</b><small>site, application</small></div>
+      <div class="arrow">→</div>
+      <div class="node" style="width:136px"><b>Widget maison</b><small>conteneur api</small></div>
+      <div class="arrow">→</div>
+      <div class="node key" style="width:160px"><b>Masquage</b><small>Presidio + regex<br>pseudonyme HMAC</small></div>
+      <div class="arrow">→</div>
+      <div class="layer" style="background:#eef2f5; width:168px"><h4>Bronze</h4>
+        <div class="node" style="flex:1"><b>Messages, courriels</b><small>déjà masqués<br>30 jours</small></div></div>
+      <div class="arrow">→</div>
+      <div class="layer" style="background:#e6edf3; width:168px"><h4>Silver</h4>
+        <div class="node" style="flex:1"><b>Conversations</b><small>étiquetées, pseudonymisées<br>6 mois</small></div>
+        <div class="node"><small>Journal d'accès · 1 an</small></div></div>
+      <div class="arrow">→</div>
+      <div class="layer" style="background:#dde6ee; width:206px"><h4>Gold</h4>
+        <div class="node cp"><b>Index RAG</b><small>FAQ, CGV publiques</small></div>
+        <div class="node cp"><b>Tableau de bord</b><small>agrégats</small></div>
+        <div class="node dash cp"><b>Jeu d'entraînement</b><small>après la v1</small></div>
+        <div class="node dash cp"><b>Export marketing</b><small>après la v1</small></div></div>
+    </div>
+    <div class="grid3" style="margin-top:22px">
+      <div class="card line"><p><b>Chatbot</b> : message masqué + passages FAQ → LLM → filtre de sortie → réponse ou transfert</p></div>
+      <div class="card line"><p><b>Index RAG</b> : uniquement des documents publics. Aucun client ne peut recevoir la conversation d'un autre</p></div>
+      <div class="card line"><p><b>LLM</b> : Qwen 7B auto-hébergé. Aucun prompt ne part chez un tiers (ADR-01)</p></div>
+    </div>
+  </div>
+  <div class="footer"><span class="who a"><i>A</i>Alex</span><span>4</span></div>
+</section>
+
+<!-- 5. Inventaire -->
+<section class="slide" style="--p:30%">
+  <div class="topbar"></div>
+  <div class="kicker">Inventaire et classification</div>
+  <h2>Le texte libre masqué reste « Restreint »</h2>
+  <p class="lead">Chaque table, colonne par colonne : personnelle, sensible, art. 9. Une table prend le niveau de sa colonne la plus haute.</p>
+  <div class="scale">
+    <div class="lvl" style="background:var(--green-soft)"><div class="code" style="color:var(--green)">C0</div><div class="nm">Public</div><p>FAQ, CGV, index RAG</p><div class="count">3 tables</div></div>
+    <div class="lvl" style="background:#e6ecf1"><div class="code" style="color:var(--navy)">C1</div><div class="nm">Interne</div><p>Agrégats du tableau de bord et du marketing</p><div class="count">2 tables</div></div>
+    <div class="lvl" style="background:var(--orange-soft)"><div class="code" style="color:var(--orange)">C2</div><div class="nm">Confidentiel</div><p>Pseudonyme, IP, motif, journal d'accès</p><div class="count">1 table</div></div>
+    <div class="lvl" style="background:var(--red-soft)"><div class="code" style="color:var(--red)">C3</div><div class="nm">Restreint</div><p>Texte libre des clients, CRM, clé HMAC</p><div class="count">6 tables</div></div>
+  </div>
+  <div class="grid2" style="margin-top:24px">
+    <div class="card"><h3>Pourquoi C3 malgré le masquage</h3><p>Un masquage n'est jamais parfait : faute de frappe dans un IBAN, maladie citée sans mot-clé. Art. 9 « possible ».</p></div>
+    <div class="card"><h3>Pseudonymiser n'est pas anonymiser</h3><p>Dans une table rattachée à un client, toute colonne qui le décrit reste une donnée personnelle indirecte.</p></div>
+  </div>
+  <div class="footer"><span class="who b"><i>B</i>Mehdi</span><span>5</span></div>
+</section>
+
+<!-- 6. Gouvernance -->
+<section class="slide" style="--p:36%">
+  <div class="topbar"></div>
+  <div class="kicker">Rôles de gouvernance</div>
+  <h2>Un propriétaire par table, des contrôleurs qui ne décident pas à sa place</h2>
+  <div class="body">
+    <table>
+      <tr><th>Rôle</th><th>Tenu par</th><th>Décide</th></tr>
+      <tr><td><b>Responsable de traitement</b></td><td>Direction générale</td><td>Finalités, bases légales, sous-traitants, notification CNIL</td></tr>
+      <tr><td><b>Propriétaire des données</b></td><td>Un directeur métier par table</td><td>Qui accède, combien de temps on garde</td></tr>
+      <tr><td><b>Équipe data</b></td><td>Dépositaire</td><td>Choix techniques ; applique, ne décide d'aucun accès</td></tr>
+      <tr><td><b>DPO</b></td><td>Délégué à la protection des données</td><td>Rend un avis ; propriétaire d'aucune table</td></tr>
+      <tr><td><b>RSSI</b></td><td>Sécurité des SI</td><td>Mesures de sécurité, revue des droits, incident</td></tr>
+      <tr><td><b>Responsable ML</b></td><td>Équipe data / ML</td><td>Propose le modèle ; ses choix passent par les ADR</td></tr>
+    </table>
+    <div class="keymsg">Entraîner sur les conversations est une <b>nouvelle finalité</b> : c'est une décision de la direction, pas du responsable ML.</div>
+  </div>
+  <div class="footer"><span class="who a"><i>A</i>Alex</span><span>6</span></div>
+</section>
+
+<!-- 7. Matrice d'accès -->
+<section class="slide" style="--p:42%">
+  <div class="topbar"></div>
+  <div class="kicker">Matrice d'accès et revue des droits</div>
+  <h2>Chacun ne voit que ce que sa mission exige, et personne ne contrôle ses propres droits</h2>
+  <div class="grid2" style="margin-top:14px; gap:28px">
+    <div>
+      <h3 style="font-size:18px;color:var(--navy);margin-bottom:10px">Les 4 règles du cours, appliquées</h3>
+      <div class="grid2" style="gap:12px">
+        <div class="card" style="padding:14px 16px"><h3 style="font-size:17px;margin-bottom:4px">Moindre privilège</h3><p style="font-size:15px">Le conseiller ne lit que les <b>conversations transférées</b>, par une vue</p></div>
+        <div class="card" style="padding:14px 16px"><h3 style="font-size:17px;margin-bottom:4px">Séparation des tâches</h3><p style="font-size:15px">Le propriétaire décide, l'équipe data applique, le RSSI vérifie</p></div>
+        <div class="card" style="padding:14px 16px"><h3 style="font-size:17px;margin-bottom:4px">Refus par défaut</h3><p style="font-size:15px">Un compte naît sans droit ; <code>PUBLIC</code> n'a rien</p></div>
+        <div class="card" style="padding:14px 16px"><h3 style="font-size:17px;margin-bottom:4px">Proportionnalité</h3><p style="font-size:15px">Données C3 : par une vue ou un accès temporaire de 24 h, tracé</p></div>
+      </div>
+      <div class="keymsg" style="font-size:16.5px;margin-top:14px">Aucune personne n'écrit ni ne supprime de données : seuls les comptes de service le font. <code>svc_chatbot</code> ne lit que la FAQ et les CGV.</div>
+    </div>
+    <div>
+      <h3 style="font-size:18px;color:var(--navy);margin-bottom:10px">La revue des droits</h3>
+      <table>
+        <tr><th>Revue</th><th>Fréquence</th></tr>
+        <tr><td>Rôles métiers</td><td><b>3 mois</b></td></tr>
+        <tr><td>Privilèges, comptes de service</td><td><b>1 mois</b></td></tr>
+        <tr><td>Accès temporaires</td><td><b>expire à 24 h</b></td></tr>
+        <tr><td>Départ ou changement de poste</td><td><b>24 h</b></td></tr>
+        <tr><td>Journal d'accès</td><td>alertes en continu, revue mensuelle</td></tr>
+      </table>
+      <div class="keymsg" style="font-size:16.5px;margin-top:14px">Personne ne valide ses propres droits : ceux du RSSI sont revus par le DPO, et inversement.</div>
+    </div>
+  </div>
+  <div class="footer"><span class="who c"><i>C</i>Kevin</span><span>7</span></div>
+</section>
+
+<!-- 8. Purge -->
+<section class="slide" style="--p:48%">
+  <div class="topbar"></div>
+  <div class="kicker">Règle de purge</div>
+  <h2>Le texte des clients vit au plus 30 jours en bronze et 6 mois en silver</h2>
+  <p class="lead">Chaque durée vient d'une finalité. La purge est automatique, y compris dans les sauvegardes.</p>
+  <div class="bars">
+    <div class="bar-row"><span class="lbl">Bronze : messages, courriels</span><div class="track"><div class="fill" style="width:2.7%;background:var(--red)"></div></div><span class="val">30 jours</span></div>
+    <div class="bar-row"><span class="lbl">Sauvegardes (instantanés)</span><div class="track"><div class="fill" style="width:3.2%;background:var(--muted)"></div></div><span class="val">35 jours</span></div>
+    <div class="bar-row"><span class="lbl">Silver : conversations</span><div class="track"><div class="fill" style="width:16.7%;background:var(--red)"></div></div><span class="val">6 mois</span></div>
+    <div class="bar-row"><span class="lbl">Journal d'accès</span><div class="track"><div class="fill" style="width:33.3%;background:var(--orange)"></div></div><span class="val">1 an</span></div>
+    <div class="bar-row"><span class="lbl">Jeu d'entraînement (après v1)</span><div class="track"><div class="fill" style="width:33.3%;background:var(--red);opacity:.45"></div></div><span class="val">12 mois max</span></div>
+    <div class="bar-row"><span class="lbl">Export marketing (agrégats)</span><div class="track"><div class="fill" style="width:66.7%;background:var(--navy)"></div></div><span class="val">2 ans</span></div>
+    <div class="bar-row"><span class="lbl">Tableau de bord (agrégats)</span><div class="track"><div class="fill" style="width:100%;background:var(--navy)"></div></div><span class="val">3 ans</span></div>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+    <div class="card green"><p><b>LLM auto-hébergé</b> : aucune conservation des prompts hors de l'entrepôt, aucun tiers.</p></div>
+    <div class="card"><p><b>Effacement ou retrait du consentement</b> : traité en 1 mois, disparu des sauvegardes en 35 jours.</p></div>
+  </div>
+  <div class="footer"><span class="who b"><i>B</i>Mehdi</span><span>8</span></div>
+</section>
+
+<!-- 9. Registre -->
+<section class="slide" style="--p:54%">
+  <div class="topbar"></div>
+  <div class="kicker">Registre des traitements</div>
+  <h2>Deux finalités, deux bases légales</h2>
+  <div class="grid2" style="margin-top:16px; gap:24px">
+    <div class="card line"><span class="tag n">T1 · v1</span><h3 style="margin-top:10px">Répondre au client</h3>
+      <p><b>Exécution du contrat</b> (art. 6.1.b). Sans traitement, pas de réponse.</p>
+      <p style="margin-top:8px">AIPD requise avant la mise en production : IA générative, grande échelle, santé possible.</p></div>
+    <div class="card accent"><span class="tag o">T2 · après la v1</span><h3 style="margin-top:10px">Améliorer le modèle</h3>
+      <p><b>Consentement</b> (art. 6.1.a), case non pré-cochée, retirable en un clic, avec preuve.</p>
+      <p style="margin-top:8px"><code>non_recueilli</code> n'est pas un accord.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:20px; gap:24px; align-items:center">
+    <div>
+      <h3 style="font-size:20px;color:var(--navy);margin-bottom:8px">Pourquoi pas l'intérêt légitime pour T2</h3>
+      <ul class="dots">
+        <li>Le client ne s'attend pas à entraîner un modèle</li>
+        <li>L'intérêt légitime ne lève pas l'interdit de l'art. 9</li>
+        <li>On ne retire pas un exemple d'un modèle déjà entraîné</li>
+      </ul>
+    </div>
+    <div class="card"><div style="display:flex;gap:28px;align-items:flex-end">
+      <div><div class="num">34</div><div class="numlbl">sur 100 avec le consentement</div></div>
+      <div><div class="num" style="color:var(--muted)">67</div><div class="numlbl">sur 100 avec un opt-out</div></div></div>
+      <p style="margin-top:10px;font-size:16px">Jeu plus petit, coût accepté : la v1 répond par RAG.</p></div>
+  </div>
+  <div class="footer"><span class="who b"><i>B</i>Mehdi</span><span>9</span></div>
+</section>
+
+<!-- 10. Hébergement / ADR-01 -->
+<section class="slide" style="--p:60%">
+  <div class="topbar"></div>
+  <div class="kicker">Note d'hébergement et ADR-01</div>
+  <h2>Le LLM tourne chez nous : aucun prompt ne part chez un tiers</h2>
+  <table style="margin-top:12px">
+    <tr><th>Option</th><th>Prompt chez un tiers</th><th>Rétention, réutilisation</th><th>Fine-tuning futur</th><th>Exploitation</th></tr>
+    <tr><td>A · LLM américain par API</td><td><span class="tag r">oui, Cloud Act</span></td><td>contrat, souvent 30 j</td><td>données envoyées</td><td>très faible</td></tr>
+    <tr><td>B · LLM européen par API</td><td><span class="tag o">oui</span></td><td>contrat</td><td>données envoyées</td><td>très faible</td></tr>
+    <tr><td>C · Offre SecNumCloud</td><td><span class="tag o">oui, protégé</span></td><td>contrat</td><td>données envoyées</td><td>moyenne, offre rare</td></tr>
+    <tr class="hl"><td>D · Qwen2.5-7B auto-hébergé</td><td><span class="tag g">non</span></td><td>impossible</td><td>sur place</td><td>un GPU L4</td></tr>
+  </table>
+  <div class="grid3" style="margin-top:22px">
+    <div class="card"><h3>Un petit modèle suffit</h3><p>L'assistant reformule la FAQ. 7 milliards de paramètres tiennent sur un GPU de 24&nbsp;Go.</p></div>
+    <div class="card"><h3>Licence Apache 2.0</h3><p>Poids figés et vérifiés, conteneur sans accès à Internet. L'origine du modèle n'est pas un flux de données.</p></div>
+    <div class="card accent"><h3>Ce qui a changé</h3><p>Notre V1 recommandait B. La confidentialité y reposait sur un contrat ; avec D, elle est technique.</p></div>
+  </div>
+  <div class="footer"><span class="who a"><i>A</i>Alex</span><span>10</span></div>
+</section>
+
+<!-- 11. Architecture GCP -->
+<section class="slide" style="--p:66%">
+  <div class="topbar"></div>
+  <div class="kicker">Déploiement</div>
+  <h2>Tout en Docker, sur GCP en région UE, déployé par Terraform</h2>
+  <div class="grid2" style="grid-template-columns: 1.25fr 1fr; gap:28px; margin-top:14px">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="node" style="text-align:left;padding:10px 14px"><b>Internet → port 443 seulement</b></div>
+      <div class="vm"><h4>VM app · e2-standard-4</h4><div class="ctr"><span>caddy</span><span class="k">api · masquage</span><span>db · pgvector</span><span>metabase · IAP</span></div></div>
+      <div class="vm" style="border-color:var(--accent)"><h4>VM llm · GPU L4 · sans IP publique, sans Internet</h4><div class="ctr"><span class="k">vLLM · Qwen2.5-7B-Instruct</span></div></div>
+      <div class="vm" style="background:var(--soft)"><h4>Services GCP, région UE</h4><div class="ctr"><span>Secret Manager</span><span>Cloud KMS · CMEK</span><span>Artifact Registry</span><span>instantanés 35 j</span></div></div>
+    </div>
+    <div>
+      <div class="card red" style="margin-bottom:14px"><h3>Risque assumé : le Cloud Act</h3><p>Google est une société américaine : une région UE ne protège pas d'une injonction. Risque accepté par écrit (direction, avis du DPO).</p></div>
+      <ul class="dots">
+        <li>Contrainte : aucune ressource hors UE</li>
+        <li>Clés gérées par Nérola, révocables ; EKM avant tout entraînement</li>
+        <li>Docker + Terraform : migration vers un hébergeur européen sans refaire le pipeline</li>
+        <li>~750 à 1 000 € par mois (estimation)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span class="who a"><i>A</i>Alex</span><span>11</span></div>
+</section>
+
+<!-- 12. ADR-02 -->
+<section class="slide" style="--p:72%">
+  <div class="topbar"></div>
+  <div class="kicker">ADR-02 : l'entraînement</div>
+  <h2>Pas d'entraînement en v1 ; ensuite, masquer avant, jamais après</h2>
+  <div class="grid3" style="margin-top:18px">
+    <div class="card green"><span class="tag g">v1</span><h3 style="margin-top:10px">Aucune conversation réutilisée</h3><p>Le RAG suffit : une réponse fausse se corrige dans la FAQ. <code>gold_training_set</code> reste vide.</p></div>
+    <div class="card"><span class="tag n">si la direction ouvre T2</span><h3 style="margin-top:10px">Masquer avant d'entraîner</h3><p>Ce qui entre dans les poids n'en sort plus. Un filtre appliqué après ne protège pas d'une extraction.</p></div>
+    <div class="card accent"><span class="tag o">technique</span><h3 style="margin-top:10px">Adaptateur LoRA</h3><p>Réentraîné de zéro à chaque renouvellement : un consentement retiré disparaît aussi du modèle.</p></div>
+  </div>
+  <h3 style="font-size:20px;color:var(--navy);margin:26px 0 10px">Conditions avant le premier entraînement</h3>
+  <div class="grid3" style="gap:12px">
+    <div class="card line" style="padding:14px 18px"><p>AIPD de T2 signée</p></div>
+    <div class="card line" style="padding:14px 18px"><p>Consentement prouvé : date, canal, texte</p></div>
+    <div class="card line" style="padding:14px 18px"><p>Conversations sensibles exclues</p></div>
+    <div class="card line" style="padding:14px 18px"><p>Second masquage, réponses incluses</p></div>
+    <div class="card line" style="padding:14px 18px"><p>Tests de canaris : rien de restituable</p></div>
+    <div class="card line" style="padding:14px 18px"><p>Clés externes (EKM) activées</p></div>
+  </div>
+  <div class="footer"><span class="who a"><i>A</i>Alex</span><span>12</span></div>
+</section>
+
+<!-- 13. Risques -->
+<section class="slide" style="--p:78%">
+  <div class="topbar"></div>
+  <div class="kicker">Analyse de risques</div>
+  <h2>Trois risques prioritaires : masquage raté, prestataire ou hébergeur, compte interne</h2>
+  <div class="grid2" style="grid-template-columns: 1.05fr 1fr; gap:30px; margin-top:16px">
+    <div>
+      <div class="heat">
+        <div class="ax">Élevé</div>
+        <div class="cell" style="background:var(--orange-soft)"><span class="pill">M4</span></div>
+        <div class="cell" style="background:var(--red-soft)"><span class="pill">M1</span><span class="pill">M6</span><span class="pill">M8</span></div>
+        <div class="cell" style="background:#f6c9c2"></div>
+        <div class="ax">Modéré</div>
+        <div class="cell" style="background:var(--green-soft)"><span class="pill">M7</span></div>
+        <div class="cell" style="background:var(--orange-soft)"><span class="pill">M3</span></div>
+        <div class="cell" style="background:var(--red-soft)"><span class="pill">M2</span></div>
+        <div class="ax">Faible</div>
+        <div class="cell" style="background:var(--green-soft)"></div>
+        <div class="cell" style="background:var(--green-soft)"></div>
+        <div class="cell" style="background:var(--orange-soft)"></div>
+        <div></div><div class="axb">Rare</div><div class="axb">Possible</div><div class="axb">Probable</div>
+      </div>
+      <p style="font-size:14px;color:var(--muted);margin-top:6px">Impact × vraisemblance, vocabulaire de la séance 1 · première estimation en v1 · M5 (mémorisation) sans objet en v1</p>
+    </div>
+    <div>
+      <table>
+        <tr><td style="padding:5px 8px;font-size:15px"><b>M1</b></td><td style="padding:5px 8px;font-size:15px">Donnée qui passe malgré le masquage</td></tr>
+        <tr><td style="padding:5px 8px;font-size:15px"><b>M2</b></td><td style="padding:5px 8px;font-size:15px">Injection de prompt</td></tr>
+        <tr><td style="padding:5px 8px;font-size:15px"><b>M3</b></td><td style="padding:5px 8px;font-size:15px">Réponse inventée</td></tr>
+        <tr><td style="padding:5px 8px;font-size:15px"><b>M4</b></td><td style="padding:5px 8px;font-size:15px">Fuite d'un client à l'autre par le RAG</td></tr>
+        <tr><td style="padding:5px 8px;font-size:15px"><b>M5</b></td><td style="padding:5px 8px;font-size:15px">Mémorisation par un modèle entraîné</td></tr>
+        <tr><td style="padding:5px 8px;font-size:15px"><b>M6</b></td><td style="padding:5px 8px;font-size:15px">Accès d'un prestataire ou de l'hébergeur</td></tr>
+        <tr><td style="padding:5px 8px;font-size:15px"><b>M7</b></td><td style="padding:5px 8px;font-size:15px">Réidentification par l'export marketing</td></tr>
+        <tr><td style="padding:5px 8px;font-size:15px"><b>M8</b></td><td style="padding:5px 8px;font-size:15px">Compte interne qui lit trop</td></tr>
+      </table>
+      <div class="grid2" style="gap:12px;margin-top:14px">
+        <div class="card green" style="padding:12px 14px"><h3 style="font-size:16px;margin-bottom:4px">M2 · Injection</h3><p style="font-size:14.5px">Probable, mais impact limité : le chatbot ne lit que la FAQ et les CGV (matrice)</p></div>
+        <div class="card red" style="padding:12px 14px"><h3 style="font-size:16px;margin-bottom:4px">M8 · Compte interne</h3><p style="font-size:14.5px">Détecté par le journal d'accès et les requêtes SQL d'enquête</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span class="who c"><i>C</i>Kevin</span><span>13</span></div>
+</section>
+
+<!-- 14. Exigences -->
+<section class="slide" style="--p:84%">
+  <div class="topbar"></div>
+  <div class="kicker">Exigences</div>
+  <h2>26 exigences, chacune liée à un risque et vérifiable</h2>
+  <p class="lead">Quatre portent l'essentiel de la protection.</p>
+  <div class="grid4" style="gap:16px">
+    <div class="card"><span class="tag n">EX-01 · M1</span><h3 style="margin-top:10px">Masquer avant tout</h3><p>Vérifié : 0 donnée en clair sur 100 conversations + 50 cas pièges.</p></div>
+    <div class="card"><span class="tag n">EX-05 · M1, M6</span><h3 style="margin-top:10px">Rien chez un tiers</h3><p>Couvert par l'auto-hébergement : aucun prompt ne sort.</p></div>
+    <div class="card"><span class="tag n">EX-08 · M8</span><h3 style="margin-top:10px">Purger automatiquement</h3><p>Job nocturne, aucune purge manuelle ; contrôle mensuel du DPO.</p></div>
+    <div class="card"><span class="tag n">EX-11, EX-13 · M5</span><h3 style="margin-top:10px">Entraîner sur consentement</h3><p>Jeu vide tant que l'ADR-02, T2 et l'AIPD ne sont pas validés.</p></div>
+  </div>
+  <div class="keymsg">Une exigence sans moyen de vérification n'est qu'une intention : chaque ligne dit <b>comment</b> on prouve qu'elle est tenue.</div>
+  <div class="footer"><span class="who b"><i>B</i>Mehdi</span><span>14</span></div>
+</section>
+
+<!-- 15. Incident -->
+<section class="slide" style="--p:92%">
+  <div class="topbar"></div>
+  <div class="kicker">Incident · Détecter → Répondre → Rétablir</div>
+  <h2>Contenir dans la première heure, enquêter avec le journal, puis qualifier</h2>
+  <div class="grid2" style="margin-top:16px; gap:28px">
+    <div>
+      <div class="card accent" style="margin-bottom:14px;padding:16px 20px"><h3 style="font-size:19px">Première heure : 5 règles d'or</h3>
+        <ol style="padding-left:22px">
+          <li style="font-size:16px">Prévenir le <b>RSSI</b>, qui pilote</li>
+          <li style="font-size:16px">Noter l'heure (UTC et Paris) : les 72 h partent de la découverte</li>
+          <li style="font-size:16px">Ne rien effacer : le journal est la preuve</li>
+          <li style="font-size:16px">Couper l'accès suspect, avant de tout comprendre</li>
+          <li style="font-size:16px">Prévenir le <b>DPO</b></li>
+        </ol></div>
+      <div class="card" style="padding:16px 20px"><h3 style="font-size:19px">10 requêtes SQL sur le journal d'accès</h3>
+        <p style="font-size:15.5px">Repérer l'anomalie (1 à 7) · qui, quoi, quand, d'où (8) · depuis quand (9) · quelles données (10). Journal en <b>UTC</b>.</p></div>
+    </div>
+    <div>
+      <h3 style="font-size:20px;color:var(--navy);margin-bottom:12px">Puis qualifier, avant 72 h</h3>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card" style="padding:14px 18px"><p><b>Violation de données ?</b> Le <b>DPO</b> qualifie : confidentialité, intégrité ou disponibilité atteinte</p></div>
+        <div class="card" style="padding:14px 18px"><p><b>Notifier la CNIL sous 72 h ?</b> La <b>direction</b> décide, si risque pour les personnes (art. 33)</p></div>
+        <div class="card" style="padding:14px 18px"><p><b>Informer les personnes ?</b> Si risque élevé (art. 34) : tables C3, santé possible</p></div>
+        <div class="card green" style="padding:14px 18px"><p><b>Rétablir</b> : sauvegarde saine, droit corrigé, revue des droits, note pour la direction</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span class="who c"><i>C</i>Kevin</span><span>15</span></div>
+</section>
+
+<!-- 16. Conclusion -->
+<section class="slide" style="--p:100%">
+  <div class="topbar"></div>
+  <div class="kicker">À retenir</div>
+  <h2>Trois choix qui structurent la politique</h2>
+  <div class="grid3" style="margin-top:20px">
+    <div class="card"><div class="num" style="color:var(--accent)">1</div><h3 style="margin-top:10px">Masquer à l'entrée</h3><p>Une seule porte : ni l'entrepôt, ni le LLM, ni les journaux ne voient de texte brut.</p></div>
+    <div class="card"><div class="num" style="color:var(--accent)">2</div><h3 style="margin-top:10px">Garder le modèle chez soi</h3><p>Qwen auto-hébergé : la confidentialité ne dépend pas d'un contrat.</p></div>
+    <div class="card"><div class="num" style="color:var(--accent)">3</div><h3 style="margin-top:10px">Réutiliser sur consentement</h3><p>Deux traitements, deux bases légales ; pas d'entraînement en v1.</p></div>
+  </div>
+  <div class="card line" style="margin-top:22px"><h3>Limites assumées</h3>
+    <p>Cloud Act résiduel chez GCP · masquage jamais parfait · ticketing des conseillers et statut NIS2 encore à trancher</p></div>
+  <p style="margin-top:auto;font-size:26px;font-weight:700;color:var(--navy)">Merci. Vos questions ?</p>
+  <div class="footer"><span class="who a"><i>A</i>Alex</span><span>16</span></div>
+</section>
+
+</body>
+</html>
