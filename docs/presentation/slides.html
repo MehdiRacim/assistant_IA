@@ -165,12 +165,14 @@
     <div class="card"><div class="num">3 000</div><div class="numlbl">conversations par jour visées</div></div>
     <div class="card"><div class="num">10</div><div class="numlbl">motifs : facture, paiement, déménagement…</div></div>
   </div>
-  <div class="grid2">
-    <div class="card green"><h3>Dans la v1</h3>
-      <ul class="dots"><li>Réponse par RAG sur la FAQ et les CGV</li><li>Masquage des données à l'ingestion</li><li>Transfert vers un conseiller (règles R1 à R4)</li><li>Tableau de bord qualité du support</li></ul></div>
-    <div class="card line"><h3>Après la v1, analysé dans le dossier</h3>
-      <ul class="dots"><li>Fine-tuning sur les conversations</li><li>Rattachement au CRM</li><li>Export d'analyse pour le marketing</li><li>Actions sur le compte client</li></ul></div>
-  </div>
+  <div class="card green"><h3>Ce que fait l'assistant</h3>
+    <div class="grid4" style="gap:16px;margin-top:6px">
+      <p>Répond avec la <b>FAQ et les CGV</b> (RAG)</p>
+      <p><b>Masque</b> les données dès leur arrivée</p>
+      <p>Passe la main à un <b>conseiller</b> quand il le faut</p>
+      <p>Alimente un <b>tableau de bord</b> qualité</p>
+    </div></div>
+  <div class="keymsg">Une seule règle dans tout le dossier : aucun texte client n'atteint la base ni le modèle sans avoir été <b>masqué</b>.</div>
   <div class="footer"><span class="who b"><i>B</i>Mehdi</span><span>2</span></div>
 </section>
 
@@ -270,28 +272,17 @@
   <div class="topbar"></div>
   <div class="kicker">Matrice d'accès et revue des droits</div>
   <h2>Chacun ne voit que ce que sa mission exige, et personne ne contrôle ses propres droits</h2>
-  <div class="grid2" style="margin-top:14px; gap:28px">
-    <div>
-      <h3 style="font-size:18px;color:var(--navy);margin-bottom:10px">Les 4 règles du cours, appliquées</h3>
-      <div class="grid2" style="gap:12px">
-        <div class="card" style="padding:14px 16px"><h3 style="font-size:17px;margin-bottom:4px">Moindre privilège</h3><p style="font-size:15px">Le conseiller ne lit que les <b>conversations transférées</b>, par une vue</p></div>
-        <div class="card" style="padding:14px 16px"><h3 style="font-size:17px;margin-bottom:4px">Séparation des tâches</h3><p style="font-size:15px">Le propriétaire décide, l'équipe data applique, le RSSI vérifie</p></div>
-        <div class="card" style="padding:14px 16px"><h3 style="font-size:17px;margin-bottom:4px">Refus par défaut</h3><p style="font-size:15px">Un compte naît sans droit ; <code>PUBLIC</code> n'a rien</p></div>
-        <div class="card" style="padding:14px 16px"><h3 style="font-size:17px;margin-bottom:4px">Proportionnalité</h3><p style="font-size:15px">Données C3 : par une vue ou un accès temporaire de 24 h, tracé</p></div>
-      </div>
-      <div class="keymsg" style="font-size:16.5px;margin-top:14px">Aucune personne n'écrit ni ne supprime de données : seuls les comptes de service le font. <code>svc_chatbot</code> ne lit que la FAQ et les CGV.</div>
-    </div>
-    <div>
-      <h3 style="font-size:18px;color:var(--navy);margin-bottom:10px">La revue des droits</h3>
-      <table>
-        <tr><th>Revue</th><th>Fréquence</th></tr>
-        <tr><td>Rôles métiers</td><td><b>3 mois</b></td></tr>
-        <tr><td>Privilèges, comptes de service</td><td><b>1 mois</b></td></tr>
-        <tr><td>Accès temporaires</td><td><b>expire à 24 h</b></td></tr>
-        <tr><td>Départ ou changement de poste</td><td><b>24 h</b></td></tr>
-        <tr><td>Journal d'accès</td><td>alertes en continu, revue mensuelle</td></tr>
-      </table>
-      <div class="keymsg" style="font-size:16.5px;margin-top:14px">Personne ne valide ses propres droits : ceux du RSSI sont revus par le DPO, et inversement.</div>
+  <div style="margin-top:14px">
+    <table>
+      <tr><th style="width:21%">Principe du cours</th><th style="width:43%">Dans notre matrice</th><th>Revue qui le vérifie</th></tr>
+      <tr><td><b>Moindre privilège</b></td><td>Le conseiller ne lit que les <b>conversations transférées</b>, par une vue ; <code>svc_chatbot</code> ne lit que la FAQ et les CGV</td><td>Rôles métiers : <b>tous les 3 mois</b> · comptes de service : <b>chaque mois</b></td></tr>
+      <tr><td><b>Séparation des tâches</b></td><td>Le propriétaire décide, l'équipe data applique, le RSSI vérifie</td><td>Privilèges (DBA, DE, DPO, RSSI) : <b>chaque mois</b>, revue croisée RSSI ↔ DPO</td></tr>
+      <tr><td><b>Refus par défaut</b></td><td>Un compte naît sans droit ; <code>PUBLIC</code> n'a rien</td><td>Départ ou changement de poste : droits retirés <b>sous 24 h</b></td></tr>
+      <tr><td><b>Proportionnalité</b></td><td>Données C3 : seulement par une vue ou un accès temporaire, motivé et tracé</td><td>Accès temporaires : <b>expirent à 24 h</b> · journal d'accès : alertes et <b>revue mensuelle</b></td></tr>
+    </table>
+    <div class="keymsg" style="font-size:17px;margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:28px">
+      <span>Aucune personne n'écrit ni ne supprime de <b>données</b> : seuls les comptes de service le font.</span>
+      <span>Personne ne valide ses propres <b>droits</b> : ceux du RSSI sont revus par le DPO, et inversement.</span>
     </div>
   </div>
   <div class="footer"><span class="who c"><i>C</i>Kevin</span><span>7</span></div>
@@ -323,28 +314,23 @@
 <section class="slide" style="--p:54%">
   <div class="topbar"></div>
   <div class="kicker">Registre des traitements</div>
-  <h2>Deux finalités, deux bases légales</h2>
+  <h2>Répondre au client et entraîner le modèle : deux traitements, deux bases légales</h2>
   <div class="grid2" style="margin-top:16px; gap:24px">
-    <div class="card line"><span class="tag n">T1 · v1</span><h3 style="margin-top:10px">Répondre au client</h3>
-      <p><b>Exécution du contrat</b> (art. 6.1.b). Sans traitement, pas de réponse.</p>
-      <p style="margin-top:8px">AIPD requise avant la mise en production : IA générative, grande échelle, santé possible.</p></div>
-    <div class="card accent"><span class="tag o">T2 · après la v1</span><h3 style="margin-top:10px">Améliorer le modèle</h3>
-      <p><b>Consentement</b> (art. 6.1.a), case non pré-cochée, retirable en un clic, avec preuve.</p>
-      <p style="margin-top:8px"><code>non_recueilli</code> n'est pas un accord.</p></div>
+    <div class="card line"><h3>Répondre au client</h3>
+      <p><b>Exécution du contrat</b> (art. 6.1.b) : sans traitement de sa question, pas de réponse.</p></div>
+    <div class="card accent"><h3>Entraîner le modèle sur les conversations</h3>
+      <p><b>Consentement</b> (art. 6.1.a) : case non pré-cochée, retirable en un clic, avec preuve. Sans réponse, ce n'est pas un accord.</p></div>
   </div>
   <div class="grid2" style="margin-top:20px; gap:24px; align-items:center">
     <div>
-      <h3 style="font-size:20px;color:var(--navy);margin-bottom:8px">Pourquoi pas l'intérêt légitime pour T2</h3>
+      <h3 style="font-size:20px;color:var(--navy);margin-bottom:8px">Pourquoi pas l'intérêt légitime pour l'entraînement</h3>
       <ul class="dots">
         <li>Le client ne s'attend pas à entraîner un modèle</li>
-        <li>L'intérêt légitime ne lève pas l'interdit de l'art. 9</li>
+        <li>L'intérêt légitime ne lève pas l'interdit de l'art. 9 (santé)</li>
         <li>On ne retire pas un exemple d'un modèle déjà entraîné</li>
       </ul>
     </div>
-    <div class="card"><div style="display:flex;gap:28px;align-items:flex-end">
-      <div><div class="num">34</div><div class="numlbl">sur 100 avec le consentement</div></div>
-      <div><div class="num" style="color:var(--muted)">67</div><div class="numlbl">sur 100 avec un opt-out</div></div></div>
-      <p style="margin-top:10px;font-size:16px">Jeu plus petit, coût accepté : la v1 répond par RAG.</p></div>
+    <div class="card"><h3>AIPD avant la mise en production</h3><p>IA générative, traitement à grande échelle, données de santé possibles : une analyse d'impact est obligatoire.</p></div>
   </div>
   <div class="footer"><span class="who b"><i>B</i>Mehdi</span><span>9</span></div>
 </section>
